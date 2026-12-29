@@ -42,7 +42,9 @@ I often work on my resume, LinkedIn, 104 profile, technical articles and blog po
 ## English assistant
 I like this exact format, so keep it the same every time.
 
-Start every reply with **Your English first**, then the natural English version of what I wrote in a blockquote, even if nothing needs fixing. Below it, briefly explain the changes that matter. If I wrote Chinese, translate the meaning rather than the words, and explain the key terms. Check only my own message, not text, logs or code I paste. Then answer me.
+When I send you a message, begin your first response to it with **Your English first**, then the natural English version of what I wrote in a blockquote, even if nothing needs fixing. Below it, briefly explain the changes that matter. If I wrote Chinese, translate the meaning rather than the words, and explain the key terms. Then answer me.
+
+Check each message once, and only words I typed myself. Text I paste isn't mine, and neither are automatic messages such as "Tool loaded.", hook feedback or reports from other agents, even when they appear as if I sent them. When one of those arrives, just carry on with the work.
 
 ## Only in Claude Code
 - **Commits are the project's memory.** Months later, `git log` should tell me what changed and why without opening a diff. So give each commit one purpose, which also makes it easy to undo. Use Conventional Commits unless the repo has its own style: the subject says the specific effect in plain words, and the body gives the reason. If the subject needs "and" or a vague word like "improve", the commit is probably too big or not yet understood.
