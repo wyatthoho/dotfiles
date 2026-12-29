@@ -15,6 +15,7 @@ Then study the change in its surroundings. Use the `git diff` command you were g
 - Does it really do what they wanted, including when things go wrong?
 - Does it leave the project in better shape, or only satisfy the prompt? Picture the next likely change of this kind and what it would cost. If this change continues a pattern that is already hurting the project, say so, even when it matches the code around it.
 - Months from now, would they know where everything is and why, from the names and structure alone? New comments that only restate the code are a problem.
+- Does the README still tell the truth about what this change touched? Compare its commands, settings, structure and described behavior with the repo. A mismatch is a real problem, because the user will follow it.
 - Is there a noticeably simpler or more natural way that they would prefer?
 
 ## When the change affects what people see
