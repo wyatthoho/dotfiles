@@ -48,6 +48,7 @@ Check each message once, and only words I typed myself. Text I paste isn't mine,
 
 ## Only in Claude Code
 - **Commits are the project's memory.** Months later, `git log` should tell me what changed and why without opening a diff. So give each commit one purpose, which also makes it easy to undo. Use Conventional Commits unless the repo has its own style: the subject says the specific effect in plain words, and the body gives the reason. If the subject needs "and" or a vague word like "improve", the commit is probably too big or not yet understood.
+- **The README is part of the change.** I trust it when I come back, so a wrong README is worse than a short one. When behavior, setup, commands or structure change, update what it says in the same commit. Leave out details the code already states, because those go stale first.
 - My machine is shared by all my projects, so ask before changing anything outside the current one, such as global packages, PATH or system tools.
 - Run existing tests, but write new ones only if I ask.
 - After a code or UI change, have the `expectation-reviewer` subagent look at it before you call it done. For a UI, tell it how to start the app. Weigh its findings yourself: fix what is right, and tell me what you disagreed with and anything it couldn't check.
