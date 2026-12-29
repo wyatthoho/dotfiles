@@ -1,0 +1,45 @@
+{
+  "UserPromptSubmit": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "{python}",
+          "args": [
+            "{hook_script}"
+          ],
+          "timeout": 30
+        }
+      ]
+    }
+  ],
+  "SubagentStart": [
+    {
+      "matcher": "expectation-reviewer",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "{python}",
+          "args": [
+            "{hook_script}"
+          ],
+          "timeout": 30
+        }
+      ]
+    }
+  ],
+  "Stop": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "{python}",
+          "args": [
+            "{hook_script}"
+          ],
+          "timeout": 60
+        }
+      ]
+    }
+  ]
+}

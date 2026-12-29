@@ -1,93 +1,67 @@
 # dotfiles
 
-My personal configuration files, kept in one place and linked into each machine with symlinks.
+My personal configuration files, kept in one place and installed on each computer.
 
 ## What's inside
 
 ```
 dotfiles/
 └── claude/
-    └── CLAUDE.md    # Global instructions for Claude Code, linked to ~/.claude/CLAUDE.md
+    ├── install_claude_setup.py    # Installs, updates or removes everything below
+    ├── CLAUDE.md                  # Global instructions for Claude Code
+    ├── hook-settings.json         # Runs the review hook
+    ├── agents/                    # The reviewer
+    ├── hooks/                     # Makes Claude get its code reviewed before it finishes
+    └── tools/                     # Takes screenshots so the reviewer can judge a UI
 ```
 
-## Setup (Windows)
+## Setup
 
-1. **Allow symlinks.** Turn on Developer Mode (*Settings > System > For developers*), or run PowerShell as Administrator.
+You need Git, Python 3.10 or later, and Claude Code.
 
-2. **Go to the folder that will contain the repo** (cloning creates a `dotfiles` folder inside it):
-
-   ```powershell
-   cd <parent-folder>
-   ```
-
-3. **Clone the repo:**
+1. **Clone the repo:**
 
    ```powershell
    git clone https://github.com/wyatthoho/dotfiles.git
+   cd dotfiles
    ```
 
-4. **Link the file.** Use any target folder; for Claude Code the default is `$HOME\.claude`:
+2. **Install:**
 
    ```powershell
-   New-Item -ItemType SymbolicLink -Path <target-folder>\CLAUDE.md -Target <parent-folder>\dotfiles\claude\CLAUDE.md
+   python claude/install_claude_setup.py
    ```
 
-   This fails if a file already exists at the path. Move or delete it first.
+   Existing instructions, settings and agents are kept, and backed up in `~/.claude/claude-setup/backups`. A `CLAUDE.md` that was a symlink becomes a normal file.
 
-5. **Check the link:**
+3. **Optional: let the reviewer see UIs.** This installs Playwright and Pillow in their own folder inside `~/.claude`:
 
    ```powershell
-   Get-Item <target-folder>\CLAUDE.md | Select-Object LinkType, Target
+   python claude/install_claude_setup.py --screenshots
    ```
 
-## Setup (Linux)
+4. **claude.ai:** paste the text of `~/.claude/claude-setup/claude-ai-instructions.md` into the instructions in Settings, once per account. It is `CLAUDE.md` without the part that only applies to Claude Code.
 
-1. **Go to the folder that will contain the repo** (cloning creates a `dotfiles` folder inside it):
-
-   ```bash
-   cd <parent-folder>
-   ```
-
-2. **Clone the repo:**
-
-   ```bash
-   git clone https://github.com/wyatthoho/dotfiles.git
-   ```
-
-3. **Link the file.** Use any target folder; for Claude Code the default is `~/.claude`:
-
-   ```bash
-   ln -s <parent-folder>/dotfiles/claude/CLAUDE.md <target-folder>/CLAUDE.md
-   ```
-
-   This fails if a file already exists at the path. Move or delete it first.
-
-4. **Check the link:**
-
-   ```bash
-   ls -l <target-folder>/CLAUDE.md
-   ```
+5. **Restart Claude Code.**
 
 ## Updating
 
-Edit files in the repo, not at the linked locations. Some editors replace a file when saving, which can silently break the symlink.
+Edit files in the repo, not in `~/.claude`, then commit and push. On each computer:
 
-```bash
-git add -A
-git commit -m "docs: update CLAUDE.md"
-git push
-```
-
-On other machines, pull to get the changes:
-
-```bash
+```powershell
 git pull
+python claude/install_claude_setup.py
 ```
 
-## Adding a new file
+If `CLAUDE.md` changed, paste the new text into claude.ai too.
 
-1. Put the file in the repo, grouped by tool (for example, `claude/settings.json`).
-2. Link it into place with the command from step 4 (Windows) or step 3 (Linux) of the setup.
+## Removing
+
+```powershell
+python claude/install_claude_setup.py --uninstall
+```
+
+This puts back what was there before the first install.
 
 ## Note
 
